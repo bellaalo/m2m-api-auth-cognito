@@ -1,0 +1,38 @@
+# Copy values you want to change into infra/terraform.tfvars.
+# This file is an example. Terraform does not load it.
+
+aws_region  = "us-east-1"
+name_prefix = "m2m-api-ref"
+
+# Leave false until the pre token generation section of the README has been read.
+enable_pre_token_generation = false
+
+# Example only. Replace the whole map if you add or remove a partner.
+# client_credentials clients are confidential and get a Secrets Manager secret.
+# authorization_code clients are public and use PKCE. Give them callback URLs.
+partners = {
+  northwind-sync = {
+    grant_type           = "client_credentials"
+    scopes               = ["read", "write"]
+    access_token_minutes = 60
+  }
+
+  contoso-reader = {
+    grant_type           = "client_credentials"
+    scopes               = ["read"]
+    access_token_minutes = 60
+  }
+
+  fabrikam-portal = {
+    grant_type           = "authorization_code"
+    scopes               = ["read"]
+    callback_urls        = ["http://localhost:8080/callback"]
+    logout_urls          = ["http://localhost:8080/logout"]
+    access_token_minutes = 60
+    id_token_minutes     = 60
+    refresh_token_days   = 30
+  }
+}
+
+# Empty means AWS WAF does not allow or deny by source address.
+partner_source_cidrs = []
