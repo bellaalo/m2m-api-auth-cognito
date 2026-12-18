@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "m2m-api-auth-reference"
+version = "0.1.0"
+description = "Reference demo for Cognito OAuth client credentials and authorization code with PKCE."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "bellaalo" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+aws = ["boto3>=1.35"]
+
+[project.scripts]
+partner-m2m = "partner_client.cli_m2m:main"
+partner-pkce = "partner_client.cli_pkce:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
