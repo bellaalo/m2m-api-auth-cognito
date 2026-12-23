@@ -1,0 +1,134 @@
+<mxfile host="app.diagrams.net" agent="m2m-api-auth-cognito" version="22.1.0">
+  <diagram id="architecture" name="Architecture">
+    <mxGraphModel dx="1600" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1720" pageHeight="1180" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7F8FA;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1720" height="1180" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="title" value="Cognito OAuth for third-party APIs" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=26;fontStyle=1;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="900" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Reference demo. One user pool, one app client per partner. Not a production deployment." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#5B6770;" vertex="1" parent="1">
+          <mxGeometry x="40" y="62" width="1100" height="24" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="lane1" value="1  ·  Obtain an access token" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D5D9DE;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fontSize=14;fontStyle=1;fontColor=#232F3E;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="104" width="1640" height="470" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane2" value="2  ·  Call the records API" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D5D9DE;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fontSize=14;fontStyle=1;fontColor=#232F3E;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="594" width="1640" height="500" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="m2m" value="Confidential M2M client&lt;br&gt;northwind-sync, contoso-reader" style="shape=mxgraph.mscae.enterprise.server_generic;fillColor=#5C2D91;strokeColor=#3B1F5C;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=12;fontColor=#232F3E;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="110" y="170" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="secrets" value="Secrets Manager&lt;br&gt;operator-managed secret" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.secrets_manager;" vertex="1" parent="1">
+          <mxGeometry x="360" y="170" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="cognito" value="" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cognito;" vertex="1" parent="1">
+          <mxGeometry x="760" y="270" width="86" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="cognitolbl" value="Amazon Cognito&lt;br&gt;user pool, prefix domain" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;fontSize=12;fontStyle=1;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="500" y="300" width="180" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="token" value="Access token" style="shape=mxgraph.office.security.token;fillColor=#C19C00;strokeColor=none;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=12;fontColor=#232F3E;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="980" y="278" width="70" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="pkce" value="Public PKCE client&lt;br&gt;fabrikam-portal" style="shape=mxgraph.mscae.enterprise.client_application;fillColor=#0078D4;strokeColor=#005A9E;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=12;fontColor=#232F3E;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="170" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="user" value="Signed-in user" style="shape=mxgraph.office.users.user;fillColor=#0078D4;strokeColor=none;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=12;fontColor=#232F3E;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1500" y="174" width="70" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="creds" value="Client secret" style="shape=mxgraph.office.users.credentials;fillColor=#5C2D91;strokeColor=none;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="114" y="360" width="70" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" value="GetSecretValue" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#5C2D91;fontSize=11;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="m2m" target="secrets">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="reads secret" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=1;strokeColor=#5C2D91;dashed=1;fontSize=11;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="m2m" target="creds">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="POST /oauth2/token · client_credentials" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#DD344C;fontSize=11;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="m2m" target="cognito">
+          <mxGeometry relative="1" x="0.15" y="-10" as="geometry">
+            <Array as="points">
+              <mxPoint x="149" y="500"/>
+              <mxPoint x="700" y="500"/>
+              <mxPoint x="700" y="313"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="authorization code + PKCE · S256" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#0078D4;fontSize=11;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="pkce" target="cognito">
+          <mxGeometry relative="1" x="-0.15" y="-10" as="geometry">
+            <Array as="points">
+              <mxPoint x="1299" y="500"/>
+              <mxPoint x="1120" y="500"/>
+              <mxPoint x="1120" y="220"/>
+              <mxPoint x="803" y="220"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="opens authorize URL" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#0078D4;fontSize=11;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="pkce" target="user">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="issues token" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#C19C00;dashed=1;fontSize=11;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;verticalAlign=bottom;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cognito" target="token">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="signin" value="User signs in at Cognito managed login" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FB;strokeColor=#9BB6D3;align=center;fontSize=11;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="360" width="250" height="36" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="aws" value="AWS Cloud" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=12;fontStyle=1;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="430" y="650" width="1180" height="280" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="caller" value="Partner application&lt;br&gt;Authorization: Bearer" style="shape=mxgraph.mscae.enterprise.application;fillColor=#107C10;strokeColor=#0B5A0B;html=1;verticalLabelPosition=bottom;verticalAlign=top;align=center;fontSize=12;fontColor=#232F3E;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="110" y="740" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="waf" value="AWS WAF&lt;br&gt;stage web ACL" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#DD344C;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.waf;" vertex="1" parent="1">
+          <mxGeometry x="520" y="740" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="apigw" value="API Gateway&lt;br&gt;REST API, Cognito authorizer" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.api_gateway;" vertex="1" parent="1">
+          <mxGeometry x="860" y="740" width="78" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="lambda" value="Records Lambda&lt;br&gt;client allowlist, no storage" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=1;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;" vertex="1" parent="1">
+          <mxGeometry x="1220" y="740" width="78" height="78" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e7" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#232F3E;fontSize=11;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="caller" target="waf">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="allowed" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#232F3E;fontSize=11;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="waf" target="apigw">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" value="AWS_PROXY" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#232F3E;fontSize=11;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="apigw" target="lambda">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e10" value="authorizer validates access token and scope" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#DD344C;fontSize=11;fontColor=#232F3E;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="apigw" target="cognito">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="899" y="640"/>
+              <mxPoint x="803" y="640"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="note1" value="GET /records requires records-api/read. POST /records requires records-api/write. /health is unauthenticated; WAF still evaluates it." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E8;strokeColor=#E0C36A;align=left;spacingLeft=10;fontSize=12;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="70" y="960" width="760" height="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="note2" value="WAF runs on the stage before the Cognito authorizer. Authorizer cache TTL is 0. The Lambda also checks token_use, client_id, and scope." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FB;strokeColor=#9BB6D3;align=left;spacingLeft=10;fontSize=12;fontColor=#232F3E;" vertex="1" parent="1">
+          <mxGeometry x="860" y="960" width="760" height="56" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="footer" value="Icons are native draw.io stencils. Partner names are sample keys in this repository." style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=11;fontColor=#5B6770;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1136" width="900" height="20" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
