@@ -25,79 +25,29 @@ The resource server identifier is `records-api`. Its scopes are `read` and `writ
 | `GET /records` | Cognito access token | `records-api/read` |
 | `POST /records` | Cognito access token | `records-api/write` |
 
-`GET /records` returns an empty list. `POST /records` echoes the JSON object and sets `"stored": false`. The function does not persist data. `GET /health` returns `{"status":"ok"}`. AWS WAF still evaluates `/health`.
+`GET /records` returns `200` with the caller `client_id`, the granted scopes, and an empty `records` list. `POST /records` returns `201` with an `id`, `"stored": false`, and the received JSON object. The function does not persist data. `GET /health` returns `{"status":"ok"}`. AWS WAF still evaluates `/health`.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  subgraph partners [Partner applications]
-    m2m[Confidential M2M client]
-    pkce[Public PKCE client]
-  end
-  cognito[Cognito user pool]
-  secrets[Secrets Manager]
-  waf[AWS WAF]
-  api[API Gateway REST API]
-  lambda[Records Lambda]
-  m2m -->|client credentials| cognito
-  m2m -->|GetSecretValue| secrets
-  pkce -->|authorization code and PKCE| cognito
-  m2m --> waf
-  pkce --> waf
-  waf --> api
-  api -->|Cognito authorizer| cognito
-  api --> lambda
-```
+![Architecture of the Cognito partner API reference demo](docs/diagrams/architecture.png)
+
+[Editable draw.io source](docs/diagrams/architecture.drawio)
 
 The partner sends one HTTPS request to API Gateway. AWS WAF is evaluated on the stage before the Cognito authorizer. The diagrams below show that order as its own step so the control is visible.
 
 ### Client credentials
 
-```mermaid
-sequenceDiagram
-  autonumber
-  participant Partner as Partner service
-  participant Cognito as Cognito /oauth2/token
-  participant WAF as AWS WAF
-  participant APIGW as API Gateway
-  participant Lambda as Records Lambda
+![Client credentials sequence for a confidential partner](docs/diagrams/client-credentials-sequence.png)
 
-  Partner->>Cognito: POST grant_type=client_credentials, Basic client_id:client_secret, scope
-  Cognito-->>Partner: access_token, expires_in, token_type
-  Partner->>WAF: GET /records, Authorization Bearer access_token
-  WAF->>APIGW: request allowed
-  APIGW->>APIGW: user pool authorizer and records-api/read
-  APIGW->>Lambda: proxy event with access-token claims
-  Lambda-->>Partner: 200 and an empty records list
-```
+[Editable draw.io source](docs/diagrams/client-credentials-sequence.drawio)
 
 A successful client credentials response contains an access token. It does not contain an ID token or a refresh token. In a machine access token, `sub` and `client_id` are the same value, and that value is the app client ID. It is not a user identifier. The token's `scope` claim lists the custom scopes that were granted.
 
 ### Authorization code and PKCE
 
-```mermaid
-sequenceDiagram
-  autonumber
-  participant User
-  participant App as Partner app
-  participant Cognito as Cognito managed login
-  participant WAF as AWS WAF
-  participant APIGW as API Gateway
-  participant Lambda as Records Lambda
+![Authorization code and PKCE sequence for the public partner](docs/diagrams/pkce-sequence.png)
 
-  App->>App: code_verifier and S256 code_challenge
-  App->>User: open /oauth2/authorize
-  User->>Cognito: sign in
-  Cognito-->>App: redirect with code and state
-  App->>Cognito: POST grant_type=authorization_code and code_verifier
-  Cognito-->>App: access_token, id_token, refresh_token
-  App->>WAF: GET /records with the access token
-  WAF->>APIGW: request allowed
-  APIGW->>APIGW: user pool authorizer and records-api/read
-  APIGW->>Lambda: proxy event
-  Lambda-->>App: 200 and an empty records list
-```
+[Editable draw.io source](docs/diagrams/pkce-sequence.drawio)
 
 The sample PKCE client is a public client. It has no client secret. Cognito's authorization server accepts `code_challenge_method=S256` and does not accept `plain`.
 
@@ -223,6 +173,12 @@ M2M invocations of a version-three trigger are priced separately from monthly ac
 8. Ask the partner to call `GET /records` with a token whose scope is `records-api/read`, and, when they have it, `POST /records` with `records-api/write`.
 
 ### Call the API as a machine partner
+
+Install the sample package first so the scripts can import `partner_client`:
+
+```bash
+python3 -m pip install -e .
+```
 
 ```bash
 python3 scripts/partner_m2m_client.py get-records --secret-json ./northwind.json
