@@ -23,8 +23,20 @@ def test_readme_marks_the_project_as_a_reference_demo_and_covers_the_runbook():
         "pre token generation",
     ):
         assert heading in lowered
-    assert "```mermaid" in readme
-    assert "sequenceDiagram" in readme
+    assert "```mermaid" not in readme
+    for name in (
+        "architecture",
+        "client-credentials-sequence",
+        "pkce-sequence",
+    ):
+        png = ROOT / "docs" / "diagrams" / f"{name}.png"
+        source = ROOT / "docs" / "diagrams" / f"{name}.drawio"
+        assert png.is_file()
+        assert source.is_file()
+        assert f"docs/diagrams/{name}.png" in readme
+        assert f"docs/diagrams/{name}.drawio" in readme
+        diagram = source.read_text(encoding="utf-8")
+        assert "mxgraph.aws4.resourceIcon" in diagram
     assert "PublishSecretsInAWSSecretsManager" in readme
     assert "https://docs.aws.amazon.com/cognito/latest/developerguide/token-endpoint.html" in readme
     assert "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-control-access-aws-waf.html" in readme
